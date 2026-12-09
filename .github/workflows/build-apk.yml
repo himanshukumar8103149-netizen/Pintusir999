@@ -1,0 +1,22 @@
+name: Build Pintu Sir 999 APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Extract ZIP
+        run: unzip -q PintuSir99Android-source.zip
+      - name: Build APK
+        run: |
+          find . -name gradlew -type f
+          echo "Project extracted"
